@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ivas-telegram-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.4"
+      # Isi nilai asli di dashboard Render (Secrets), bukan di file ini:
+      - key: IVAS_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: OWNER_IDS
+        sync: false
+      - key: POLL_SECONDS
+        value: "60"
+      - key: WATCH_DEFAULT
+        value: "on"

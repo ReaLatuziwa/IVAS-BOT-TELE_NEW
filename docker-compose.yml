@@ -1,0 +1,8 @@
+services:
+  ivas-bot:
+    build: .
+    container_name: ivas-bot
+    restart: unless-stopped
+    env_file: .env          # letakkan .env di folder yang sama dengan docker-compose.yml
+    volumes:
+      - ./data:/app/data    # state (seen messages, konfigurasi watch) persisten
